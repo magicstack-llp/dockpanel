@@ -53,11 +53,12 @@ jobs:
 
           ---
 
-          **Install:** `curl -sL dockpanel.dev/install.sh | bash`
+          This is a release of the magicstack-llp fork of
+          [ovexro/dockpanel](https://github.com/ovexro/dockpanel). The scripts at
+          dockpanel.dev, and the panel's own updater, install upstream's releases.
 
-          Every release is installed on a throwaway VPS and driven as a user before
-          it ships. What that means, and what it has found, is written up at
-          <https://docs.dockpanel.dev/testing.html>.
+          **Images:** `ghcr.io/magicstack-llp/dockpanel-api` and
+          `ghcr.io/magicstack-llp/dockpanel-frontend`
 
           Binaries are static musl builds signed with Sigstore; `checksums.txt`
           and the `.sig`/`.pem` pairs are attached below.
