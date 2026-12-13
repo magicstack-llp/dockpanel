@@ -29,7 +29,10 @@ services:
         max-file: "3"
 
   api:
-    build: ./backend
+    image: ghcr.io/magicstack-llp/dockpanel-api:${DOCKPANEL_TAG:-latest}
+    build:
+      context: ..
+      dockerfile: panel/backend/Dockerfile
     ports:
       - "127.0.0.1:3062:3000"
     environment:
@@ -37,6 +40,8 @@ services:
       JWT_SECRET: ${PANEL_JWT_SECRET}
       AGENT_SOCKET: /var/run/dockpanel/agent.sock
       AGENT_TOKEN: ${AGENT_TOKEN}
+      LISTEN_ADDR: 0.0.0.0:3000
+      BASE_URL: ${BASE_URL:-}
       RUST_LOG: info
     volumes:
       - /var/run/dockpanel:/var/run/dockpanel:ro
@@ -65,9 +70,14 @@ services:
         max-file: "3"
 
   frontend:
-    build: ./frontend
+    image: ghcr.io/magicstack-llp/dockpanel-frontend:${DOCKPANEL_TAG:-latest}
+    build:
+      context: ..
+      dockerfile: panel/frontend/Dockerfile
     ports:
       - "127.0.0.1:3063:80"
+    volumes:
+      - /var/run/dockpanel:/var/run/dockpanel:ro
     depends_on:
       api:
         condition: service_healthy

@@ -1,0 +1,5 @@
+*
+!scripts/install-agent.sh
+!panel/frontend
+panel/frontend/node_modules
+panel/frontend/dist
